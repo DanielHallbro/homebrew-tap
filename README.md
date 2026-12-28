@@ -5,7 +5,10 @@ Homebrew tap for [Frågekampen](https://github.com/DanielHallbro/fragekampen), a
 ## Install
 
     brew tap danielhallbro/tap
+    brew trust --formula danielhallbro/tap/fragekampen
     brew install fragekampen
+
+Recent Homebrew versions only load formulas from third-party taps you have trusted. `brew trust --formula` trusts just this one formula, not everything in the tap.
 
 ## Play
 
