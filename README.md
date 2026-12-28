@@ -10,6 +10,8 @@ Homebrew tap for [Frågekampen](https://github.com/DanielHallbro/fragekampen), a
 
 Recent Homebrew versions only load formulas from third-party taps you have trusted. `brew trust --formula` trusts just this one formula, not everything in the tap.
 
+It needs Node 22 or later and uses the one you already have (for example node@24), so your Node is never replaced. If you have none, install one with `brew install node`.
+
 ## Play
 
     fragekampen

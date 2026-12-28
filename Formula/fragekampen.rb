@@ -4,14 +4,14 @@
 class Fragekampen < Formula
   desc "Family quiz game for the TV with phones as buzzers"
   homepage "https://github.com/DanielHallbro/fragekampen"
-  url "https://github.com/DanielHallbro/fragekampen/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "99e77af8a6392acc13004146eb0c45cc3604aedb90c9a425ca72dd53960fa0a9"
+  url "https://github.com/DanielHallbro/fragekampen/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "c85f506f3444bf0b1b72f793192b01b2eef7a0bedf022a82495ed4c48f3fd433"
   license "MIT"
 
-  # The game needs Node 22 or later and has no npm dependencies. Plain "node" rather than "node@22": versioned
-  # node formulae are deprecated and then disabled once that Node line reaches end of life (22 does in April 2027),
-  # while "node" always exists. CI also tests on the newest Node.
-  depends_on "node"
+  # The game needs Node 22 or later and has no npm dependencies. There is deliberately no `depends_on "node"`:
+  # it would install Homebrew's newest node even when a fine Node (say node@24, or one from nvm) is already there,
+  # and installing it unlinks a linked node@22/node@24. Instead bin/fragekampen looks for a Node >= 22 when it starts
+  # and says how to get one if there is none. CI tests on Node 22 and the newest Node.
 
   def install
     # The game, the bank and the web pages, read-only in the Cellar. Not the dev-only parts.
@@ -21,7 +21,18 @@ class Fragekampen < Formula
       # The Cellar is read-only, so the game, the history and your own questions are saved in ~/Frågekampen,
       # the same folder as the downloadable app uses. Set FRAGEKAMPEN_HOME to use another folder.
       export FRAGEKAMPEN_HOME="${FRAGEKAMPEN_HOME:-$HOME/Frågekampen}"
-      NODE="#{Formula["node"].opt_bin}/node"
+      # Node 22 or later: first the node on PATH, then any Node that Homebrew has installed (node, node@24, ...).
+      NODE=""
+      for cand in "$(command -v node)" "#{HOMEBREW_PREFIX}"/opt/node/bin/node "#{HOMEBREW_PREFIX}"/opt/node@*/bin/node; do
+        [ -n "$cand" ] && [ -x "$cand" ] || continue
+        major="$("$cand" -p 'process.versions.node.split(".")[0]' 2>/dev/null)"
+        if [ "$major" -ge 22 ] 2>/dev/null; then NODE="$cand"; break; fi
+      done
+      if [ -z "$NODE" ]; then
+        echo "Frågekampen needs Node 22 or later, and none was found." >&2
+        echo "Install it with: brew install node   (or brew install node@24)" >&2
+        exit 1
+      fi
       # Keep the Mac's screen awake while the game runs.
       if [ -x /usr/bin/caffeinate ]; then
         exec /usr/bin/caffeinate -dims "$NODE" "#{libexec}/server.js" "$@"
@@ -32,6 +43,8 @@ class Fragekampen < Formula
 
   def caveats
     <<~EOS
+      Frågekampen needs Node 22 or later. It uses the node you already have if it is new enough;
+      otherwise install one with: brew install node
       Start the game with:
         fragekampen
       The TV view opens in your browser (http://localhost:3000/tv). Show it on the TV in full screen,
