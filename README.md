@@ -1,0 +1,24 @@
+# homebrew-tap
+
+Homebrew tap for [Frågekampen](https://github.com/DanielHallbro/fragekampen), a family quiz game for the TV with phones as buzzers.
+
+## Install
+
+    brew tap danielhallbro/tap
+    brew install fragekampen
+
+## Play
+
+    fragekampen
+
+The TV view opens in your browser at http://localhost:3000/tv. Show it on the TV, and scan the QR codes with the phones. The computer and all phones must be on the same wifi. Quit with Ctrl+C.
+
+The game, the history and your own questions are saved in `~/Frågekampen`.
+
+## Update
+
+    brew update && brew upgrade fragekampen
+
+## Source of truth
+
+`Formula/fragekampen.rb` is a copy of [packaging/homebrew/fragekampen.rb](https://github.com/DanielHallbro/fragekampen/blob/main/packaging/homebrew/fragekampen.rb) in the main repo. Change it there first and keep the two in sync.
