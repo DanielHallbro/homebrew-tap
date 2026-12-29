@@ -4,8 +4,8 @@
 class Fragekampen < Formula
   desc "Family quiz game for the TV with phones as buzzers"
   homepage "https://github.com/DanielHallbro/fragekampen"
-  url "https://github.com/DanielHallbro/fragekampen/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "c85f506f3444bf0b1b72f793192b01b2eef7a0bedf022a82495ed4c48f3fd433"
+  url "https://github.com/DanielHallbro/fragekampen/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "1a71559411e49eb4d3dae1d2eb671cd8a6d492da646696deed5259e13ee45bfa"
   license "MIT"
 
   # The game needs Node 22 or later and has no npm dependencies. There is deliberately no `depends_on "node"`:
